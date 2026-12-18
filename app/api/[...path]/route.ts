@@ -53,7 +53,7 @@ async function handle(req:Request){
   if(b.ai==='true'||b.ai===true){
    if(!process.env.GEMINI_API_KEY||!process.env.GEMINI_MODEL)return json({error:'Configure Gemini first'},503)
   }
-  const t={id:randomUUID(),name,created:new Date().toISOString(),pages:text,documents:[],reviews:[],...await analyze(text,b.ai==='true'||b.ai===true||b.ai==='groq',b.ai==='groq'?'groq':'gemini')}
+  const t={id:randomUUID(),name,created:new Date().toISOString(),pages:text,documents:[],reviews:[],...await analyze(text,b.ai==='true'||b.ai===true||b.ai==='groq'||b.ai==='dual',b.ai==='dual'?'dual':b.ai==='groq'?'groq':'gemini')}
   await save(t)
   return json(summary(t),201)
  }

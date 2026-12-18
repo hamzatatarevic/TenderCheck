@@ -1,0 +1,16 @@
+<!doctype html><html lang="bs"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prati novac BiH · Stari Grad Sarajevo</title>
+<link rel="stylesheet" href="/novac.css">
+<nav><b>◈ &nbsp; Prati novac <em>BiH</em></b><a href="#registar">Dodjele</a><a href="#mapa">Karta</a><a href="/tendercheck.html">TenderCheck AI ↗</a></nav>
+<main><header><small>JAVNE NABAVKE &nbsp; / &nbsp; PILOT 01</small><h1>Stari Grad Sarajevo</h1>
+<p>Općina Stari Grad Sarajevo · 18.12.2021. – 18.12.2026. · Presjek podataka e-Nabavki</p>
+<div id="metrics"></div></header>
+<p class="hint">Signali služe za dalju provjeru. Jedna ponuda ili ponovljene dodjele same po sebi ne dokazuju nepravilnost. Vrijednosti dodjela nisu isplate.</p>
+<section id="registar"><h2>Pregled dodjela</h2>
+<div class="tools"><input id="q" type=search placeholder="Predmet, firma, broj postupka…" aria-label="Pretraga"><select id="year" aria-label="Godina"><option value="">Sve godine</option></select>
+<select id="mode" aria-label="Pokazatelj"><option value="">Sve dodjele</option><option value="one">Jedna ponuda</option><option value="repeat">Dobavljač u 3+ godine</option><option value="cluster">Slični postupci u 30 dana</option><option value="unknown">Broj ponuda nepoznat</option><option value="watch">Moje praćenje</option></select><select id="sort" aria-label="Redoslijed"><option>Najnovije</option><option>Najveći iznos</option></select></div>
+<p id="count"></p><div id="list"></div><footer><button id="prev">← Prethodna</button><button id="next">Sljedeća →</button></footer></section>
+<section><h2>Dobavljači po broju dodjela</h2><p>Prvih deset u odabranom skupu. Svaki član grupe broji se jednom po dodjeli. Klikni za pregled svih njegovih dodjela.</p><div id="rank"></div></section>
+<section id="mapa"><h2>Područje pilota</h2><p>Prikaz Sarajeva, bez pretpostavljanja lokacija pojedinačnih radova.</p><button id="loadmap">Učitaj kartu s OpenStreetMapa</button></section>
+<section><h2>Kako čitati podatke</h2><p>Izvor je <a href="https://open.ejn.gov.ba/docs/index.html">OpenAPI Agencije za javne nabavke BiH</a>, organ 46872. Datum je prikazan u vremenu Sarajeva. Broj ponuda nula ili bez vrijednosti prikazujemo kao nepoznat. Veze dobavljača pratimo po identifikatorima lota, postupka, dodijeljene grupe i dobavljača. Nepotpune veze se ne dopunjavaju pretpostavkama.</p><p>Ponavljanje znači najmanje tri različite kalendarske godine u pilotu. Za grupisanje tražimo isti naziv postupka nakon uklanjanja interpunkcije, drugi ID postupka i razmak do 30 dana. To su kriteriji za pregled, a ne zakonske granice.</p></section></main>
+<dialog id="detail"><div class="tools"><button id="close">Zatvori ×</button><button onclick="window.print()">Izvještaj / PDF</button><button id="watch"></button></div><div id="body"></div></dialog>
+<script type=module src="/novac.js"></script></html>
