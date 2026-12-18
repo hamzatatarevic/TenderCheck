@@ -1,0 +1,20 @@
+# TenderCheck · development log
+2026-12-18 · Codex session · draft for team review
+
+## AI use
+- Prior preparation. User asked for plugin advice, SaaS stack and starter. Codex generated Orbit, local tooling and browser smoke test. Check starter eligibility against event rules.
+- Card 6 planning. Codex proposed four roles, features, example data, pricing hypotheses and pitch. Examples are synthetic. No market validation.
+- Role allocation. User took parts 2 and 3. Codex proposed REST endpoints and evidence validation.
+- Tool comparison. Codex checked documentation and local files. Team chose Codex.
+- Implementation request. Codex inspected Git and workspace, installed packages and wrote API, extraction rules, Gemini adapter, persistence, demo, synthetic fixtures, tests and documentation. Verification below. Human code review pending. No Gemini inference during these tests.
+
+## Decisions and reasons
+- Keep frontend separate to avoid conflicts with member 1. Local branch because shared remote is unknown.
+- Store extracted pages and document metadata in a versioned tender aggregate. SQLite avoids a cloud dependency. Supabase REST is optional.
+- Require exact quoted evidence and derive calendar dates from text. Reject mismatches to prevent fabricated citations. Keep risk flags provisional and require manual confirmation for document matches.
+- Explicit Gemini opt-in so uploads do not automatically leave the machine.
+
+## Results
+Codex executed node demo/test.mjs against localhost and TypeScript checking. Passed with synthetic PDFs. Two missing document requirements, ambiguous experience routed to review, rejection flagged, deadline on page 2 extracted, one candidate, no automatic completion. Review without a document rejected. After documented review 1/5 confirmed. Invalid date and unknown deadline stayed null, conflicting dates warned. Fabricated quotation and invalid file rejected. Headless Edge uploaded both PDFs and displayed five items and a candidate. Not tested against a real call, live Gemini or Supabase. Repeat tests create demo records. These results do not establish accuracy.
+
+Team members should append each use with time, author, tool, prompt, evidence, changes and checks. Record each decision with rationale. Include actual human test results separately.
