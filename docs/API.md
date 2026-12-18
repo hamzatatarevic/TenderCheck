@@ -22,3 +22,4 @@ Copy .env.example to .env.local if missing. Set GEMINI_API_KEY and GEMINI_MODEL 
 
 Default SQLite file .tendercheck/data.sqlite stores tender aggregates including extracted pages, not binary PDFs. For a separate empty Supabase project run docs/supabase.sql, set TENDER_STORE=supabase, SUPABASE_URL and server-only SUPABASE_SERVICE_ROLE_KEY. Restart. No automatic data migration. Never expose secrets to frontend or commit them.
 
+Groq option: set GROQ_API_KEY in .env.local and send ai=groq to /api/analyze for public call text. Choose Local rules to stay offline. Mock test: node demo/groq-test.mjs.

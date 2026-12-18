@@ -1,7 +1,7 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>TenderCheck | API demo</title>
 <style>body{max-width:900px;margin:auto;padding:4vw;background:#f1f4fa;color:#192944;font:16px/1.55 system-ui}section,article,header{padding:22px;border-radius:16px;background:white;margin:14px 0;overflow-wrap:anywhere}header{background:#112949;color:white}h1,h2,p{margin:6px 0}small{color:#607293}button,select,input{padding:10px;max-width:100%;border:1px solid #d2ddee;border-radius:9px;font:inherit;margin:4px 0}button{background:#125ade;color:white;cursor:pointer}blockquote{margin:12px 0;border-left:3px solid #5786e1;padding-left:15px}strong{color:#a44614}label{display:block}#msg{color:#9b3810}</style>
 <header>LOCAL WORKSPACE / API DEMO<h1>TenderCheck</h1>Trace every requirement back to the call.</header>
-<section><form id=call><input type=file name=file accept=".pdf" required> <button>Analyze call</button><label><input type=checkbox name=ai value=true> Send call text to Gemini (requires configuration)</label></form>
+<section><form id=call><input type=file name=file accept=".pdf" required> <button>Analyze call</button><label>Analysis <select name=ai><option value=false>Local rules</option><option value=groq>Groq</option><option value=true>Gemini</option></select> · AI sends call text to the selected service.</label></form>
 <p>Or open an existing call</p><select id=previous></select></section>
 <p id=msg role=status></p><section id=panel hidden><h2 id=subject></h2><p id=stats></p><p id=warn></p>
 <form id=proof><input type=file name=file accept=".pdf" required> <button>Check document</button></form>

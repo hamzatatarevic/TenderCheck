@@ -16,7 +16,7 @@ async function handle(req:Request){
  (req.headers.has('origin')&&new URL(req.headers.get('origin')).host!==req.headers.get('host')))return json({error:'Local demo only'},403)
  try{
  if(req.method==='GET'){
-  if(route==='health')return json({store:process.env.TENDER_STORE||'sqlite',gemini:!!(process.env.GEMINI_API_KEY&&process.env.GEMINI_MODEL)})
+  if(route==='health')return json({store:process.env.TENDER_STORE||'sqlite',groq:!!process.env.GROQ_API_KEY,gemini:!!(process.env.GEMINI_API_KEY&&process.env.GEMINI_MODEL)})
   if(id&&!uuid.test(id))return json({error:'Invalid id'},400)
   const all=(await list(id)).map(summary)
   if(resource==='tenders')return id?all.length?json(all[0]):json({error:'Not found'},404):json(all)
@@ -49,10 +49,11 @@ async function handle(req:Request){
    await save(t)
    return json(summary(t),201)
   }
+  if(b.ai==='groq'&&!process.env.GROQ_API_KEY)return json({error:'Configure GROQ_API_KEY first'},503)
   if(b.ai==='true'||b.ai===true){
    if(!process.env.GEMINI_API_KEY||!process.env.GEMINI_MODEL)return json({error:'Configure Gemini first'},503)
   }
-  const t={id:randomUUID(),name,created:new Date().toISOString(),pages:text,documents:[],reviews:[],...await analyze(text,b.ai==='true'||b.ai===true)}
+  const t={id:randomUUID(),name,created:new Date().toISOString(),pages:text,documents:[],reviews:[],...await analyze(text,b.ai==='true'||b.ai===true||b.ai==='groq',b.ai==='groq'?'groq':'gemini')}
   await save(t)
   return json(summary(t),201)
  }
@@ -77,9 +78,9 @@ async function handle(req:Request){
  await save(t)
  return json(summary(t))
  }catch(e){
- if(e?.status===403)return json({error:'Gemini denied access. Check project tier and permissions or uncheck Gemini for local rules.'},403)
- if(e?.status===429)return json({error:'Gemini quota reached. Retry later or uncheck Gemini.'},429)
- if(e?.message?.includes('fetch failed'))return json({error:'Gemini unreachable. Check network or uncheck Gemini.'},503)
+ if(e?.status===401||e?.status===403)return json({error:'AI provider denied access. Check project tier and permissions or select local rules for local rules.'},403)
+ if(e?.status===429)return json({error:'AI quota reached. Retry later or select local rules.'},429)
+ if(e?.message?.includes('fetch failed'))return json({error:'AI unreachable. Check network or select local rules.'},503)
  if(e instanceof Error&&e.message==='Conflict')return json({error:'Reload and retry'},409)
  return json({error:'Unable to verify input or process request. Confirm manually. Check PDF, configuration and review fields.'},422)
  }

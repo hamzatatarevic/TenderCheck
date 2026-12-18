@@ -19,3 +19,4 @@ Codex executed node demo/test.mjs against localhost and TypeScript checking. Pas
 
 Team members should append each use with time, author, tool, prompt, evidence, changes and checks. Record each decision with rationale. Include actual human test results separately.
 2026-12-18 Codex configuration and testing. Gemini model listing succeeded. Synthetic SampleCall and minimal prompt failed with 403, free tier unavailable for this project. No live AI output verified. Added provider errors.
+2026-12-18 Codex added optional Groq after Gemini refused free access. Mock validation only, real key pending.
