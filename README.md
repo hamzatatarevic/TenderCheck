@@ -1,5 +1,7 @@
+Aktivna konfiguracija je Supabase PostgreSQL + lokalni SQLite. Vidi docs/SUPABASE.md. Port 3215.
+
 # TenderCheck · Firme
-Node 24. On Windows run Pokreni.cmd and open http://127.0.0.1:3214/index-bih.html#firms . Keep the machine awake. The national SQLite database is local to .tendercheck and excluded from the source archive. On another machine the register fills from scratch. Use node demo/resume.mjs for a resumable single background importer. Do not run demo/national.mjs in parallel. The progress indicator counts table records, including relational links, against initial API counts which can drift.
+Node 24. On Windows run Pokreni.cmd and open http://127.0.0.1:3215/index-bih.html#firms . Keep the machine awake. The national SQLite database is local to .tendercheck and excluded from the source archive. On another machine the register fills from scratch. Use node demo/resume.mjs for a resumable single background importer. Do not run demo/national.mjs in parallel. The progress indicator counts table records, including relational links, against initial API counts which can drift.
 
 Search by legal name or registered JIB. The MVP covers public procurement registry entries from SuppliersBase (JuridicalPerson) and UnregisteredSuppliersBase (IsNaturalPerson false). It links aliases only through SupplierId. Profiles use the official e-Nabavke awarded lot groups across available dates. New profiles need a live connection. Completed profiles are cached for 24 hours and remain available during failed refreshes. Partial results are labelled. No standalone award records without a linked lot are inferred. Totals use award values, not disbursements. Test with node demo/links.mjs on the prepared machine.
 

@@ -13,9 +13,14 @@ const target = test
   ? new (await import("@electric-sql/pglite")).PGlite()
   : postgres();
 const sql = async (q, p = []) => (await target.query(q, p)).rows;
-const folder = ".tendercheck/backup-" + Date.now();
-mkdirSync(folder);
+const resume = process.argv.find((x) => /^\.tendercheck\/backup-\d+$/.test(x));
+const folder = resume || ".tendercheck/backup-" + Date.now();
+if (!resume) mkdirSync(folder);
 async function snapshot(name) {
+  if (resume)
+    return new DatabaseSync(folder + "/" + name + ".sqlite", {
+      readOnly: true,
+    });
   const source = new DatabaseSync(".tendercheck/" + name + ".sqlite", {
     readOnly: true,
   });
@@ -68,6 +73,17 @@ async function copy(name) {
   const limit =
     test && !process.argv.includes("--full") && count > 80000 ? 5000 : count;
   let loaded = 0;
+  if (resume && fields[0] === '"Id"') {
+    const done = await sql('SELECT count(*) n,max("Id") mx FROM ' + dest);
+    const n = Number(done[0].n);
+    if (
+      n &&
+      db
+        .prepare("select count(*) n from " + quote(name) + " where Id<=?")
+        .get(Number(done[0].mx)).n === n
+    )
+      loaded = n;
+  }
   while (loaded < limit) {
     const rows = read.all(loaded);
     for (const r of rows)

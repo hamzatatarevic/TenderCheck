@@ -1,1 +1,1 @@
-export default {distDir:process.env.TC_DIST||'.next',async redirects(){return [{source:'/',destination:'/index-bih.html',permanent:false}]},serverExternalPackages:['pdfjs-dist','@google/genai'],devIndicators:false}
+export default {distDir:process.env.TC_DIST||'.next',async redirects(){return [{source:'/',destination:'/index-bih.html',permanent:false}]},serverExternalPackages:['pdfjs-dist','@google/genai','pg'],devIndicators:false}

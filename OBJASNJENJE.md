@@ -1,6 +1,6 @@
 # TenderCheck · kako pokazati aplikaciju
 
-Otvori http://127.0.0.1:3214/index-bih.html. Odaberi općinu pa Dodjele i firme. Za ponovljiv demo odaberi sačuvani uzorak Stari Grad i u filter učitanih rezultata upiši Berlijeta. Klikni naziv dobavljača ispod dodjele. Profil prikazuje sve pronađene lotove tog dobavljača, uključujući druge općine i ranije godine. Klikni Nazad na dodjele za povratak na isti filter.
+Otvori http://127.0.0.1:3215/index-bih.html. Odaberi općinu pa Dodjele i firme. Za ponovljiv demo odaberi sačuvani uzorak Stari Grad i u filter učitanih rezultata upiši Berlijeta. Klikni naziv dobavljača ispod dodjele. Profil prikazuje sve pronađene lotove tog dobavljača, uključujući druge općine i ranije godine. Klikni Nazad na dodjele za povratak na isti filter.
 
 ## Redoslijed za objašnjenje koda
 
@@ -19,7 +19,7 @@ Otvori http://127.0.0.1:3214/index-bih.html. Odaberi općinu pa Dodjele i firme.
 | lib/companies.mjs | Provjerava službene veze, uklanja duple lotove i sprema profil. |
 | lib/national.mjs, demo/national.mjs | SQLite tabele i uvoz u pozadini. |
 | app/api/[...path]/route.ts, lib/analysis.mjs | API za dokumente, AI i provjera citata. |
-| lib/store.mjs | Spremanje PDF analiza. Postoji opcija za Supabase samo za ovaj dio. |
+| lib/store.mjs | Spremanje PDF analiza. PostgreSQL veza je u lib/postgres.mjs. |
 
 ## Kako objasniti iznose
 
@@ -27,6 +27,6 @@ Za samostalne ugovore sabiramo poznate vrijednosti u feningima samo ako je potvr
 
 ## Gdje su podaci
 
-Nacionalni registar i profili su u .tendercheck/national.sqlite. PDF analize su u .tendercheck/data.sqlite. Privatne bilješke ostaju u localStorage po adresi i portu. AI analiza PDF-a je zaseban tok rada u istoj aplikaciji. Ne pripisujemo dokument javnoj dodjeli prema sličnom nazivu. Baze i ključevi nisu u ZIP-u.
+Supabase PostgreSQL čuva presjek registra, profile i PDF analize. SQLite i dalje služi za pozadinski uvoz, dio identifikacije i lokalnu kopiju. Privatne bilješke ostaju u localStorage po adresi i portu. AI analiza PDF-a je zaseban tok rada u istoj aplikaciji. Ne pripisujemo dokument javnoj dodjeli prema sličnom nazivu. Baze i ključevi nisu u ZIP-u.
 
-Za pokretanje na Windowsu koristi Pokreni.cmd. Za QA koristi node demo/links.mjs nakon punjenja registra. Razvojni server pokreće npm run dev. Za novu produkcijsku verziju u PowerShellu postavi $env:TC_DIST='.next-linked' i pokreni npm run build dok je lokalni server na tom portu ugašen.
+Za pokretanje na Windowsu koristi Pokreni.cmd. Za QA koristi node demo/links.mjs nakon punjenja registra. Razvojni server pokreće npm run dev. Za novu produkcijsku verziju u PowerShellu postavi $env:TC_DIST='.next-cloud' i pokreni npm run build dok je lokalni server na tom portu ugašen.

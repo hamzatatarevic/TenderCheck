@@ -33,7 +33,9 @@
     ".next-firms/types/**/*.ts",
     ".next-firms/dev/types/**/*.ts",
     ".next-linked/types/**/*.ts",
-    ".next-linked/dev/types/**/*.ts"
+    ".next-linked/dev/types/**/*.ts",
+    ".next-cloud/types/**/*.ts",
+    ".next-cloud/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"
