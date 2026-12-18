@@ -9,6 +9,7 @@
     "next": "^16.5.3",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^6.5.438",
+    "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "typescript": "^7.1.2",
@@ -21,9 +22,12 @@
     "build": "npm run styles && next build --webpack",
     "start": "next start -H 127.0.0.1 -p 3210",
     "test": "node demo/links.mjs",
-    "styles": "tailwindcss -i styles/tailwind.css -o public/tailwind.css --minify"
+    "styles": "tailwindcss -i styles/tailwind.css -o public/tailwind.css --minify",
+    "db:test": "node demo/migrate.mjs --test",
+    "db:migrate": "node --env-file=.env.local demo/migrate.mjs"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "prettier": "^3.10.3",
     "tailwindcss": "^3.4.17"
   }

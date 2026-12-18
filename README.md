@@ -18,3 +18,4 @@ With the server running on port 3212 and Edge installed, node demo/qa.mjs perfor
 
 
 
+PostgreSQL: npm run db:test for a local sample. npm run db:migrate copies a snapshot to the configured Supabase session pooler. Only after verifying the migration, use TENDER_STORE=postgres and restart the rebuilt app. SQLite remains necessary for the background importer and supplier lookups. No continuous cloud replication. The private tendercheck schema is separate from the legacy public.tenders REST option.

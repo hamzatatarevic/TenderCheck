@@ -17,7 +17,7 @@ async function handle(req: Request) {
   try {
     if (!key && req.method === "GET")
       return send(
-        search(
+        await search(
           (p.get("q") || "").slice(0, 100),
           Math.max(0, parseInt(p.get("offset")) || 0),
         ),
@@ -41,7 +41,7 @@ async function handle(req: Request) {
       if (supplier?.Id === id && supplier.Name)
         put("SuppliersBase", [supplier]);
     }
-    return send(profile(key, req.method === "POST"));
+    return send(await profile(key, req.method === "POST"));
   } catch (e) {
     return send(
       {
