@@ -1,1 +1,99 @@
-#firms section{margin-top:18px}#corp{width:100%;padding:16px;font-size:17px;margin:14px 0}#firms h2{overflow-wrap:anywhere}#firms small{display:block;color:#627489}#firms .row{overflow-wrap:anywhere}#firms .row span{min-width:0}#totals{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}#totals div{border:1px solid #dee7ec;border-radius:12px;padding:16px;background:#f5f9fa}#totals b{display:block;font-size:21px;margin-top:5px;color:#10243a}#firmState{color:#895311}#firms progress{accent-color:#087f5b;width:100%;height:8px}#contracts article{background:white;border-bottom:1px solid #dde6eb;border-left:0;overflow-wrap:anywhere;padding:14px 0}#contracts strong{display:block;color:#955504}#contracts a{display:inline-block;margin:6px 12px 0 0}#firms .bar{padding:7px 10px;margin:4px 0;background:linear-gradient(to right,#d8f2ea var(--width),#f7fafb var(--width));border-radius:5px}#firms button:disabled{opacity:.6}#firms .tools{margin:12px 0}#firmStats{color:#567} @media(max-width:660px){#totals{grid-template-columns:1fr}.nav{gap:8px}.nav button{font-size:12px}.nav button:first-child{max-width:98px}#firms .row{display:block}}
+#firms section {
+  margin-top: 18px;
+}
+#corp {
+  width: 100%;
+  padding: 16px;
+  font-size: 17px;
+  margin: 14px 0;
+}
+#firms h2 {
+  overflow-wrap: anywhere;
+}
+#firms small {
+  display: block;
+  color: #627489;
+}
+#firms .row {
+  overflow-wrap: anywhere;
+}
+#firms .row span {
+  min-width: 0;
+}
+#totals {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 14px 0;
+}
+#totals div {
+  border: 1px solid #dee7ec;
+  border-radius: 12px;
+  padding: 16px;
+  background: #f5f9fa;
+}
+#totals b {
+  display: block;
+  font-size: 21px;
+  margin-top: 5px;
+  color: #10243a;
+}
+#firmState {
+  color: #895311;
+}
+#firms progress {
+  accent-color: #087f5b;
+  width: 100%;
+  height: 8px;
+}
+#contracts article {
+  background: white;
+  border-bottom: 1px solid #dde6eb;
+  border-left: 0;
+  overflow-wrap: anywhere;
+  padding: 14px 0;
+}
+#contracts strong {
+  display: block;
+  color: #955504;
+}
+#contracts a {
+  display: inline-block;
+  margin: 6px 12px 0 0;
+}
+#firms .bar {
+  padding: 7px 10px;
+  margin: 4px 0;
+  background: linear-gradient(
+    to right,
+    #d8f2ea var(--width),
+    #f7fafb var(--width)
+  );
+  border-radius: 5px;
+}
+#firms button:disabled {
+  opacity: 0.6;
+}
+#firms .tools {
+  margin: 12px 0;
+}
+#firmStats {
+  color: #567;
+}
+@media (max-width: 660px) {
+  #totals {
+    grid-template-columns: 1fr;
+  }
+  .nav {
+    gap: 8px;
+  }
+  .nav button {
+    font-size: 12px;
+  }
+  .nav button:first-child {
+    max-width: 98px;
+  }
+  #firms .row {
+    display: block;
+  }
+}

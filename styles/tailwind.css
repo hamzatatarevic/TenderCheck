@@ -1,0 +1,24 @@
+@tailwind components;
+@tailwind utilities;
+@layer components {
+  .company-link {
+    @apply tc-inline-flex tc-items-center tc-rounded-lg tc-bg-emerald-50 tc-text-emerald-800 tc-text-sm tc-font-semibold tc-px-3 tc-py-2 tc-no-underline hover:tc-bg-emerald-100 focus-visible:tc-ring-2;
+  }
+  .supplier-links {
+    @apply tc-flex tc-flex-wrap tc-gap-2 tc-mb-3;
+  }
+}
+#rank a.company-link {
+  display: flex;
+  background: linear-gradient(90deg, #daf2e8 var(--w), transparent var(--w));
+  margin: 6px 0;
+}
+#firmBack {
+  margin-bottom: 16px;
+}
+#firmBack[hidden] {
+  display: none;
+}
+#firmTitle {
+  overflow-wrap: anywhere;
+}

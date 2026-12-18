@@ -1,1 +1,246 @@
-body{font-family:'DM Sans','Segoe UI',sans-serif}.brand,.h1,.btn{font-family:Manrope,'Segoe UI',sans-serif}.top{border-radius:0;margin:0;flex-wrap:nowrap}.nav{padding:0;margin:0}.nav button:hover{color:#087f5b}.wrap{padding-top:26px}.split{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}section,#numbers div,#analysis article{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0;box-shadow:0 2px 5px #10243a04}#numbers,#metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:21px 0}#numbers div{color:var(--muted);font-weight:600;padding:17px}#numbers b,#metrics b{display:block;color:var(--navy);font-size:25px;font-weight:750;margin-top:3px}#numbers div:last-child b{color:var(--amber)}#geo{width:100%;height:385px;display:block;touch-action:pan-y;background:linear-gradient(120deg,#f5f8fa,#eff5f6);border-radius:10px;margin:12px 0}#geo path,#geo circle{stroke:white;stroke-width:1;cursor:pointer;vector-effect:non-scaling-stroke}#geo .active,#geo path:hover,#geo circle:hover{fill:#ffbc55;stroke:#75470d;stroke-width:2}#tip{font-weight:700;color:var(--green)}#mapa b{margin-right:auto}#mapa p,#help,#awardView p{color:var(--muted);font-size:13px}#city{margin:14px 0;width:100%;font-weight:700}#summary button{display:flex;justify-content:space-between;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:20px 3px}#summary b{color:var(--green)}#summary button:last-child b{color:var(--amber)}#registar{scroll-margin-top:90px}#find{display:flex;gap:8px;margin-top:12px}#find button,#more,#call button,#proof button,.selected{background:var(--navy);color:white}#source{margin-left:10px}#analysis article{margin:12px 0}#analysis strong{color:var(--amber)}#analysis blockquote{margin:12px 0;padding:12px;border-left:3px solid var(--green);overflow-wrap:anywhere}#metrics div{min-width:0}#state,#msg{color:var(--green)}#rank{overflow-wrap:anywhere}button{font-size:14px}#items{padding:0}#geo text{pointer-events:none;font-size:15px;font-weight:bold;fill:#10243a;stroke:white;stroke-width:3;paint-order:stroke}#mapa button{padding:6px 10px}nav{max-width:none}#pilot{margin:12px 0}h2{color:var(--navy);font-size:21px}[hidden]{display:none!important}@media(max-width:800px){.top{flex-wrap:wrap;height:auto;gap:6px;padding:9px 14px}.top>.btn{margin-left:auto}.nav{order:3;flex-basis:100%;gap:14px}.nav button{height:36px;padding:0}.wrap{padding:15px}.split{display:block}#numbers,#metrics{grid-template-columns:1fr 1fr;gap:7px}section{padding:14px}#numbers div{padding:11px}#numbers b{font-size:21px}#geo{height:310px}#find input{min-width:0}.tools input{min-width:100%}#registar{scroll-margin-top:110px}}@media print{.top{display:none}}
+body {
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+}
+.brand,
+.h1,
+.btn {
+  font-family: Manrope, "Segoe UI", sans-serif;
+}
+.top {
+  border-radius: 0;
+  margin: 0;
+  flex-wrap: nowrap;
+}
+.nav {
+  padding: 0;
+  margin: 0;
+}
+.nav button:hover {
+  color: #087f5b;
+}
+.wrap {
+  padding-top: 26px;
+}
+.split {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 18px;
+}
+section,
+#numbers div,
+#analysis article {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+  min-width: 0;
+  box-shadow: 0 2px 5px #10243a04;
+}
+#numbers,
+#metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 21px 0;
+}
+#numbers div {
+  color: var(--muted);
+  font-weight: 600;
+  padding: 17px;
+}
+#numbers b,
+#metrics b {
+  display: block;
+  color: var(--navy);
+  font-size: 25px;
+  font-weight: 750;
+  margin-top: 3px;
+}
+#numbers div:last-child b {
+  color: var(--amber);
+}
+#geo {
+  width: 100%;
+  height: 385px;
+  display: block;
+  touch-action: pan-y;
+  background: linear-gradient(120deg, #f5f8fa, #eff5f6);
+  border-radius: 10px;
+  margin: 12px 0;
+}
+#geo path,
+#geo circle {
+  stroke: white;
+  stroke-width: 1;
+  cursor: pointer;
+  vector-effect: non-scaling-stroke;
+}
+#geo .active,
+#geo path:hover,
+#geo circle:hover {
+  fill: #ffbc55;
+  stroke: #75470d;
+  stroke-width: 2;
+}
+#tip {
+  font-weight: 700;
+  color: var(--green);
+}
+#mapa b {
+  margin-right: auto;
+}
+#mapa p,
+#help,
+#awardView p {
+  color: var(--muted);
+  font-size: 13px;
+}
+#city {
+  margin: 14px 0;
+  width: 100%;
+  font-weight: 700;
+}
+#summary button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 20px 3px;
+}
+#summary b {
+  color: var(--green);
+}
+#summary button:last-child b {
+  color: var(--amber);
+}
+#registar {
+  scroll-margin-top: 90px;
+}
+#find {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+#find button,
+#more,
+#call button,
+#proof button,
+.selected {
+  background: var(--navy);
+  color: white;
+}
+#source {
+  margin-left: 10px;
+}
+#analysis article {
+  margin: 12px 0;
+}
+#analysis strong {
+  color: var(--amber);
+}
+#analysis blockquote {
+  margin: 12px 0;
+  padding: 12px;
+  border-left: 3px solid var(--green);
+  overflow-wrap: anywhere;
+}
+#metrics div {
+  min-width: 0;
+}
+#state,
+#msg {
+  color: var(--green);
+}
+#rank {
+  overflow-wrap: anywhere;
+}
+button {
+  font-size: 14px;
+}
+#items {
+  padding: 0;
+}
+#geo text {
+  pointer-events: none;
+  font-size: 15px;
+  font-weight: bold;
+  fill: #10243a;
+  stroke: white;
+  stroke-width: 3;
+  paint-order: stroke;
+}
+#mapa button {
+  padding: 6px 10px;
+}
+nav {
+  max-width: none;
+}
+#pilot {
+  margin: 12px 0;
+}
+h2 {
+  color: var(--navy);
+  font-size: 21px;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 800px) {
+  .top {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 6px;
+    padding: 9px 14px;
+  }
+  .top > .btn {
+    margin-left: auto;
+  }
+  .nav {
+    order: 3;
+    flex-basis: 100%;
+    gap: 14px;
+  }
+  .nav button {
+    height: 36px;
+    padding: 0;
+  }
+  .wrap {
+    padding: 15px;
+  }
+  .split {
+    display: block;
+  }
+  #numbers,
+  #metrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  section {
+    padding: 14px;
+  }
+  #numbers div {
+    padding: 11px;
+  }
+  #numbers b {
+    font-size: 21px;
+  }
+  #geo {
+    height: 310px;
+  }
+  #find input {
+    min-width: 0;
+  }
+  .tools input {
+    min-width: 100%;
+  }
+  #registar {
+    scroll-margin-top: 110px;
+  }
+}
+@media print {
+  .top {
+    display: none;
+  }
+}
