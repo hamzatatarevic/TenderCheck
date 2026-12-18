@@ -77,9 +77,13 @@ async function handle(req:Request){
  await save(t)
  return json(summary(t))
  }catch(e){
+ if(e?.status===403)return json({error:'Gemini denied access. Check project tier and permissions or uncheck Gemini for local rules.'},403)
+ if(e?.status===429)return json({error:'Gemini quota reached. Retry later or uncheck Gemini.'},429)
+ if(e?.message?.includes('fetch failed'))return json({error:'Gemini unreachable. Check network or uncheck Gemini.'},503)
  if(e instanceof Error&&e.message==='Conflict')return json({error:'Reload and retry'},409)
  return json({error:'Unable to verify input or process request. Confirm manually. Check PDF, configuration and review fields.'},422)
  }
 }
 export {handle as GET,handle as POST,handle as PATCH}
+
 
