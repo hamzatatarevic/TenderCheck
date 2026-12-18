@@ -1,0 +1,21 @@
+import {chromium,expect} from '@playwright/test'
+const b=await chromium.launch({channel:'msedge'})
+try{
+const p=await b.newPage()
+p.on('pageerror',e=>console.log('ERROR',e.message))
+await p.goto('http://127.0.0.1:3213/index-bih.html#firms')
+await p.fill('#corp','4218061370005')
+await p.locator('#hits button').first().click()
+await expect(p.locator('#totals')).toContainText('167')
+console.log(await p.locator('#totals').innerText())
+await p.selectOption('#riskFilter','one')
+console.log(await p.locator('#contracts p').first().innerText())
+await p.setViewportSize({width:390,height:844})
+console.log('mobile width',await p.evaluate(()=>document.documentElement.scrollWidth))
+await p.fill('#corp','berlijeta')
+await p.locator('#hits button').filter({hasText:'87267'}).click()
+await expect(p.locator('#firmState')).toContainText('Sačuvani presjek',{timeout:45000})
+console.log(await p.locator('#totals').innerText())
+await p.locator('.nav [data-tab=map]').click()
+await expect(p.locator('#geo')).toBeVisible()
+}finally{await b.close()}

@@ -127,12 +127,13 @@ function openRow(r){
 }
 const num=n=>n.toLocaleString('de-DE')
 function tab(id){
- $('analysis').hidden=id!=='ai';$('explore').hidden=id==='ai'
+ history.replaceState(null,'','#'+id)
+ $('analysis').hidden=id!=='ai';$('explore').hidden=id==='ai'||id==='firms';$('firmPage').hidden=id!=='firms'
  document.querySelectorAll('[data-tab]').forEach(n=>n.classList.toggle('on',n.dataset.tab===id))
  if(id==='register')$('registar').scrollIntoView();else window.scrollTo(0,0)
 }
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab))
-tab(location.hash==='#ai'?'ai':'map')
+tab(location.hash==='#firms'?'firms':location.hash==='#ai'?'ai':'map')
 async function local(name){
  const r=await fetch('/'+name+'.json')
  if(!r.ok)throw Error('Podaci nisu dostupni')
